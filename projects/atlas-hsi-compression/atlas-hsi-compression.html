@@ -14,7 +14,7 @@
     <meta charset="utf-8">
     <meta name="generator" content="pandoc">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ATLAS: Hyperspectral Image Compression with 2D Gaussian Splatting</title>
+    <title>ATLAS: Hyperspectral Image Compression via Adaptive Transfer of Low-rank Abundance Splatting</title>
     <meta name="author" content="">
     <meta name="author" content="">
 
@@ -37,8 +37,8 @@
   <body style="background-color: white;">
     <div class="container" style="background: white;">
 
-      <h1 class="project-title">ATLAS: Hyperspectral Image Compression with 2D Gaussian Splatting</h1>
-      <div class="project-subtitle">What transfers from RGB Gaussian splatting to hyperspectral data, and what does not?</div>
+      <h1 class="project-title">ATLAS: Hyperspectral Image Compression via Adaptive Transfer of Low-rank Abundance Splatting</h1>
+      <div class="project-subtitle">REO-2 workshop at NeurIPS 2026, Paris</div>
       <hr>
           
           
@@ -66,54 +66,233 @@
       
       <hr>
 
-      <!-- ATLAS acronym, spelled out with the initials emphasized. Inline styles so it
-     renders regardless of the lab template CSS. -->
-<center>
-<p style="font-family: Helvetica, Arial, sans-serif; color: #6a6a6a; letter-spacing: .01em; margin: 0 0 1.4em;">
-<b style="color: #0e6f88">A</b>daptive
-<b style="color: #0e6f88">T</b>ransfer of
-<b style="color: #0e6f88">L</b>ow-rank
-<b style="color: #0e6f88">A</b>bundance
-<b style="color: #0e6f88">S</b>platting
+      <!-- Landing page behind the QR code of the REO-2 poster (poster 20c, 2026-11-21).
+     Numbers come from the camera-ready paper and the poster.
+     Keep raw HTML at column 0: pandoc reads indented lines as code.
+     Do not write two opening braces in a row anywhere in this file: Webify
+     expands mustache tags in the body before pandoc runs. -->
+<style>
+.atlas-links, .atlas-links > p { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0; padding: 0; width: 100%; }
+.atlas-links { margin: 4px 0 22px; }
+a.atlas-btn { flex: 1 1 140px; max-width: 220px; min-height: 48px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 10px 16px; border: 2px solid #003C71; border-radius: 8px; background: #ffffff; color: #003C71; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; text-decoration: none; }
+a.atlas-btn:hover, a.atlas-btn:focus { background: #E6EEF6; color: #003C71; text-decoration: none; }
+a.atlas-btn.atlas-primary { background: #003C71; color: #ffffff; }
+a.atlas-btn.atlas-primary:hover, a.atlas-btn.atlas-primary:focus { background: #002B52; color: #ffffff; }
+.atlas-lead { background: #003C71; color: #ffffff; border-radius: 10px; padding: 18px 22px; margin: 0 0 14px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; }
+.atlas-lead b { color: #8EE3F5; }
+.atlas-pub { color: #141B24; font-size: 16px; line-height: 1.5; margin: 0 0 18px; padding: 12px 16px; background: #EEF1F5; border-radius: 8px; }
+.atlas-u { text-decoration: underline; text-decoration-color: #003C71; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.atlas-venue { color: #4E5661; font-size: 15px; text-align: center; margin: 0 0 22px; }
+.atlas-fig { text-align: center; margin: 0 0 8px; }
+.atlas-fig img { width: 100%; max-width: 820px; height: auto; border-radius: 10px; }
+.atlas-cap { color: #4E5661; font-size: 14px; text-align: center; margin: 0 0 18px; }
+.atlas-grid { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 18px; }
+.atlas-card { flex: 1 1 300px; box-sizing: border-box; border-radius: 10px; overflow: hidden; background: #E8F1F9; color: #141B24; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.atlas-card.atlas-fail { background: #FBECE8; }
+.atlas-card-head { background: #003C71; color: #ffffff; font-size: 19px; font-weight: 700; padding: 10px 18px; margin: 0; }
+.atlas-fail .atlas-card-head { background: #9D2F19; }
+.atlas-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 18px; margin: 0; border-top: 1px solid #A3BED4; font-size: 16px; font-weight: 700; }
+.atlas-fail .atlas-row { border-top-color: #E2B5AB; }
+.atlas-card-head + .atlas-row { border-top: 0; }
+.atlas-row span { white-space: nowrap; color: #003C71; }
+.atlas-fail .atlas-row span { color: #9D2F19; }
+.atlas-tag { display: inline-block; background: #003C71; color: #ffffff; border-radius: 4px; padding: 0 5px; margin-right: 6px; font-size: 13px; font-style: normal; }
+.atlas-tile { flex: 1 1 240px; box-sizing: border-box; background: #EEF1F5; border-radius: 10px; padding: 16px 18px; color: #141B24; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.atlas-big { color: #003C71; font-size: 30px; font-weight: 700; line-height: 1.1; margin: 0 0 6px; white-space: nowrap; }
+.atlas-tile-text { font-size: 15px; line-height: 1.35; margin: 0; }
+.atlas-note { color: #4E5661; font-size: 14px; }
+.atlas-pre { white-space: pre; overflow-x: auto; word-break: normal; word-wrap: normal; font-size: 13px; }
+.table-responsive > .atlas-table > thead > tr > th { white-space: normal; vertical-align: bottom; }
+@media (max-width: 480px) {
+h1.project-title { font-size: 24px; line-height: 1.25; }
+.project-subtitle { font-size: 17px; }
+.table-responsive > .atlas-table > thead > tr > th, .table-responsive > .atlas-table > tbody > tr > td { padding: 6px 4px; font-size: 13.5px; }
+.atlas-lead { font-size: 18px; padding: 14px 16px; }
+.atlas-big { font-size: 26px; }
+.atlas-row { font-size: 15px; padding: 10px 14px; }
+}
+</style>
+<!-- Underlines the letters that spell ATLAS in the page title. The title text itself stays in the yaml file.
+     Without JavaScript the title shows with no underline. -->
+<script>
+(function () {
+var h = document.querySelector('h1.project-title');
+if (!h) { return; }
+var full = h.textContent;
+var phrase = 'Adaptive Transfer of Low-rank Abundance Splatting';
+var at = full.indexOf(phrase);
+if (at === -1) { return; }
+var marked = ['Adaptive', 'Transfer', 'Low-rank', 'Abundance', 'Splatting'];
+var frag = document.createDocumentFragment();
+frag.appendChild(document.createTextNode(full.slice(0, at)));
+phrase.split(' ').forEach(function (word, n) {
+if (n !== 0) { frag.appendChild(document.createTextNode(' ')); }
+if (marked.indexOf(word) === -1) { frag.appendChild(document.createTextNode(word)); return; }
+var u = document.createElement('span');
+u.className = 'atlas-u';
+u.textContent = word.charAt(0);
+frag.appendChild(u);
+frag.appendChild(document.createTextNode(word.slice(1)));
+});
+frag.appendChild(document.createTextNode(full.slice(at + phrase.length)));
+h.textContent = '';
+h.appendChild(frag);
+})();
+</script>
+<script>
+(function () {
+try {
+var ref = '';
+try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { ref = ''; }
+var src = new URLSearchParams(location.search).get('src') || '';
+var px = new Image();
+px.src = 'https://fetch.jrempel.ca/i/atlas?h=' + encodeURIComponent(location.hostname) + '&r=' + encodeURIComponent(ref) + '&s=' + encodeURIComponent(src);
+} catch (e) {}
+})();
+</script>
+<noscript>
+<img src="https://fetch.jrempel.ca/i/atlas" width="1" height="1" alt="" style="position:absolute;opacity:0">
+</noscript>
+<div class="atlas-links">
+<p><a class="atlas-btn atlas-primary" href="https://reo-workshop.org/2026-NeurIPS-REO2-workshop/papers/10_ATLAS_Rempel.pdf" target="_blank" rel="noopener">Paper</a>
+<a class="atlas-btn" href="https://github.com/vclab/atlas-hsi" target="_blank" rel="noopener">Code</a>
+<a class="atlas-btn" href="https://demo.jrempel.ca/?src=vclab" target="_blank" rel="noopener">Live
+demo</a>
+<a class="atlas-btn" href="ATLAS_REO2_poster.pdf" target="_blank" rel="noopener">Poster</a></p>
+</div>
+<p class="atlas-lead">
+<b>Five transfer, four fail:</b> ATLAS beats LoR-SGS by <b>+1.20 dB</b>
+and matches or beats original-cube classification accuracy with files
+<b>106–280× smaller</b>.
 </p>
-</center>
-<!-- Hero figure: pipeline diagram or rate-distortion overview. Replace pipeline.png. -->
-<center>
-<a href="images/pipeline.png"><img src="images/pipeline.png" width="90%"></a>
-</center>
-<hr>
-<h1 id="introduction">Introduction</h1>
-<p>Hyperspectral images capture hundreds of narrow spectral bands per
-pixel, which makes them large: a single 340 x 340 x 103 cube such as
-Pavia University holds over 11 million values. This work compresses
-hyperspectral cubes with 2D Gaussian splatting. The cube is first
-factored by non-negative matrix factorization into a small set of
-endmember spectra and per-pixel abundance maps, and a set of 2D
-Gaussians is then fit to the low-rank abundance maps. Decoding is a
-single splatting pass and runs at over 600 frames per second on an RTX
-3080.</p>
-<p>Recent Gaussian splatting compression techniques were developed for
-RGB images. Hyperspectral abundance maps have a different structure:
-they are spatially smooth, low-rank, and every Gaussian parameter error
-propagates through all spectral bands at reconstruction. We
-systematically evaluate nine techniques from RGB Gaussian splatting
-compression on four hyperspectral benchmarks and report which transfer
-and which fail.</p>
-<p>Five techniques transfer: learned step-size quantization (LSQ+) for
-abundances and covariances, distortion-driven densification, two-stage
-quantization-aware training, gradient-guided initialization, and a
-hyperspectral-specific addition, learnable endmembers, which adds 0.34
-to 1.68 dB at no bitrate cost. Four techniques fail: content-aware
-filters (-0.7 to -1.7 dB), position quantization (-5 dB), progressive
-quantization, and spatial delta coding. The failures share a root cause:
-methods designed for high-frequency, channel-independent RGB data
-degrade quality in smooth, spectrally coupled abundance space.</p>
+<p class="atlas-venue">
+REO-2 poster session, Saturday December 12, 2026 ·
+<a href="https://neurips.cc/virtual/2026/157082">NeurIPS page</a>
+</p>
+<h1 id="why">Why</h1>
+<p>ESA’s CHIME satellite will collect 1 Tbit (125 GB) of hyperspectral
+data every 97-minute orbit, yet missions today compress only 1.4–3.4×
+(lossless). A hyperspectral image stores hundreds of spectral bands per
+pixel, so a single cube can exceed a gigabyte.</p>
+<p>LoR-SGS showed that 2D Gaussian splatting can compress hyperspectral
+images: it factors the cube into a few shared endmember spectra and
+low-rank abundance maps, so each Gaussian stores K abundance
+coefficients and not every band. It does not use the densification,
+learned quantization, or training strategies of RGB splatting codecs.
+ATLAS builds on LoR-SGS and answers one question: <strong>which RGB
+splatting-codec techniques transfer to hyperspectral data, and why do
+some fail?</strong></p>
+<p class="atlas-note">
+CHIME figures: Nieke et al., SPIE 12729 (2023); ESA SentiWiki.
+</p>
+<h1 id="method">Method</h1>
+<div class="atlas-fig">
+<p><a href="images/method.png"><img src="images/method.png" alt="The ATLAS pipeline in three steps: initialization with NMF, training and reconstruction with 2D Gaussian splatting, and two-stage quantization-aware training with entropy coding"></a></p>
+</div>
+<p class="atlas-cap">
+The ATLAS pipeline. N1 to N5 tag the five techniques that transfer.
+</p>
+<ol type="1">
+<li><strong>Initialization.</strong> Non-negative matrix factorization
+(NMF) splits the cube into K endmember spectra and K abundance
+maps.</li>
+<li><strong>Training and reconstruction.</strong> A set of 2D Gaussians
+is fit to the abundance maps. Splatting renders the abundance field, and
+linear mixing with the endmembers gives back the cube.</li>
+<li><strong>Two-stage QAT and entropy coding.</strong>
+Quantization-aware training (QAT) quantizes the Gaussian parameters with
+LSQ+, degenerate Gaussians are pruned, and ANS entropy coding writes the
+bitstream.</li>
+</ol>
+<h1 id="what-transfers-and-what-fails">What transfers and what
+fails</h1>
+<p>We test nine techniques from RGB splatting codecs on hyperspectral
+data.</p>
+<div class="atlas-grid">
+<div class="atlas-card">
+<p class="atlas-card-head">
+Techniques transfer
+</p>
+<p class="atlas-row">
+<b><i class="atlas-tag">N1</i>Learnable endmembers</b><span>+1.68
+dB</span>
+</p>
+<p class="atlas-row">
+<b><i class="atlas-tag">N2</i>Gradient-guided
+initialization</b><span>+0.19 dB</span>
+</p>
+<p class="atlas-row">
+<b><i class="atlas-tag">N3</i>D3 densification</b><span>+1.05 dB</span>
+</p>
+<p class="atlas-row">
+<b><i class="atlas-tag">N4</i>Two-stage QAT</b><span>+2.26 dB</span>
+</p>
+<p class="atlas-row">
+<b><i class="atlas-tag">N5</i>LSQ+ quantization</b><span>3–4× fewer
+bits</span>
+</p>
+</div>
+<div class="atlas-card atlas-fail">
+<p class="atlas-card-head">
+Techniques fail
+</p>
+<p class="atlas-row">
+<b>Content-aware filters</b><span>−1.72 dB</span>
+</p>
+<p class="atlas-row">
+<b>12-bit position quantization</b><span>−3.29 dB</span>
+</p>
+<p class="atlas-row">
+<b>Progressive quantization</b><span>−15.59 dB</span>
+</p>
+<p class="atlas-row">
+<b>Spatial delta coding</b><span>+47% bits</span>
+</p>
+</div>
+</div>
+<p>The failures share one cause. Abundance maps are spatially smooth,
+low-rank fields, and a quantization error in one Gaussian is amplified
+through every spectral band at reconstruction. Methods made for
+high-frequency RGB images, where an error touches three colour channels,
+lose quality here.</p>
 <h1 id="results">Results</h1>
-<p>The method beats the published LoR-SGS results on 6 of 8 targets (4
-datasets at 2 bitrates each), with an average gain of +1.20 dB PSNR at
-matched bitrates. Results are averaged over 5 runs.</p>
+<div class="atlas-grid">
+<div class="atlas-tile">
+<p class="atlas-big">
++1.20 dB
+</p>
+<p class="atlas-tile-text">
+average PSNR gain (5 runs) over published LoR-SGS, winning 6 of 8
+targets
+</p>
+</div>
+<div class="atlas-tile">
+<p class="atlas-big">
+1.3 GB → 2.8 MB
+</p>
+<p class="atlas-tile-text">
+Chikusei at 40.1 dB and 0.034 bpppb, on one GPU without tiling
+</p>
+</div>
+<div class="atlas-tile">
+<p class="atlas-big">
+No accuracy lost
+</p>
+<p class="atlas-tile-text">
+at 106–280× compression, classification accuracy matches or beats the
+original
+</p>
+</div>
+</div>
+<h2 id="rate-distortion-against-lor-sgs">Rate-distortion against
+LoR-SGS</h2>
+<p>ATLAS beats the published LoR-SGS results on 6 of 8 targets (4
+datasets at 2 bitrates each), by +1.20 dB PSNR on average over 5 runs
+(standard deviation at most 0.17 dB). Against a rate-matched rerun of
+the released LoR-SGS code, ATLAS wins on all 8 targets, by +2.56 dB on
+average.</p>
 <div class="table-responsive">
-<table class="table table-striped">
+<table class="table table-striped atlas-table">
 <thead>
 <tr>
 <th>
@@ -123,54 +302,20 @@ Dataset
 bpppb
 </th>
 <th class="text-right">
-Published PSNR
+LoR-SGS
 </th>
 <th class="text-right">
-Ours
+ATLAS
 </th>
 <th class="text-right">
-Delta
+Δ dB
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>
-Jasper Ridge
-</td>
-<td class="text-right">
-0.103
-</td>
-<td class="text-right">
-37.19
-</td>
-<td class="text-right">
-38.10
-</td>
-<td class="text-right">
-+0.91
-</td>
-</tr>
-<tr>
-<td>
-Jasper Ridge
-</td>
-<td class="text-right">
-0.064
-</td>
-<td class="text-right">
-30.79
-</td>
-<td class="text-right">
-34.56
-</td>
-<td class="text-right">
-+3.77
-</td>
-</tr>
-<tr>
-<td>
-Pavia University
+PaviaU
 </td>
 <td class="text-right">
 0.096
@@ -182,12 +327,12 @@ Pavia University
 38.86
 </td>
 <td class="text-right">
--0.09
+−0.09
 </td>
 </tr>
 <tr>
 <td>
-Pavia University
+PaviaU
 </td>
 <td class="text-right">
 0.058
@@ -238,6 +383,40 @@ Salinas
 </tr>
 <tr>
 <td>
+Jasper
+</td>
+<td class="text-right">
+0.103
+</td>
+<td class="text-right">
+37.19
+</td>
+<td class="text-right">
+38.10
+</td>
+<td class="text-right">
++0.91
+</td>
+</tr>
+<tr>
+<td>
+Jasper
+</td>
+<td class="text-right">
+0.064
+</td>
+<td class="text-right">
+30.79
+</td>
+<td class="text-right">
+34.56
+</td>
+<td class="text-right">
++3.77
+</td>
+</tr>
+<tr>
+<td>
 Urban
 </td>
 <td class="text-right">
@@ -267,68 +446,63 @@ Urban
 34.20
 </td>
 <td class="text-right">
--0.04
+−0.04
 </td>
 </tr>
 </tbody>
 </table>
 </div>
-<!-- Figure row: reconstructions or rate-distortion curves per dataset.
-     Replace the three image files below. -->
-<div class="container">
+<p class="atlas-note">
+PSNR in dB, mean of 5 runs. LoR-SGS: published values. Jasper = Jasper
+Ridge. bpppb = bits per pixel per band.
+</p>
+<div class="container-fluid">
 <div class="row">
-<div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
-<img src="images/rd_jasperridge.png" width="100%" class="w-100 mb-4 shadow-1-strong rounded">
-<p>
+<div class="col-lg-6 col-md-12">
+<img src="images/rd_jasperridge.png" width="100%" alt="Rate-distortion curve, Jasper Ridge">
+<p class="atlas-cap">
 Rate-distortion, Jasper Ridge
 </p>
 </div>
-<div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
-<img src="images/rd_salinas.png" width="100%" class="w-100 mb-4 shadow-1-strong rounded">
-<p>
+<div class="col-lg-6 col-md-12">
+<img src="images/rd_salinas.png" width="100%" alt="Rate-distortion curve, Salinas">
+<p class="atlas-cap">
 Rate-distortion, Salinas
 </p>
 </div>
 </div>
 <div class="row">
-<div
-class="col-lg-10 col-lg-offset-1 offset-lg-1 col-md-12 mb-4 mb-lg-0">
-<img src="images/recon_paviau_diff.jpg" width="100%" class="w-100 mb-4 shadow-1-strong rounded">
-<p>
+<div class="col-lg-10 col-lg-offset-1 offset-lg-1 col-md-12">
+<img src="images/recon_paviau_diff.jpg" width="100%" alt="Pavia University: ground truth, ATLAS reconstruction and error map">
+<p class="atlas-cap">
 Pavia University at 0.096 bpppb, 38.85 dB: ground truth, our
 reconstruction, and the per-pixel absolute error averaged over all
 bands. Error concentrates at building edges, roads, and material
-boundaries, while smooth regions are near-lossless, consistent with the
-low-rank abundance structure the method relies on.
+boundaries, while smooth regions are near-lossless.
 </p>
 </div>
 </div>
 </div>
-<h1 id="scaling-to-larger-scenes">Scaling to larger scenes</h1>
-<p>The four benchmarks above are small crops (0.01 to 0.12 megapixels).
-The identical pipeline applies unchanged to three larger scenes, up to
-the 5.2 megapixel Chikusei cube (2372 x 2196 x 128, 45 times the pixels
-of the largest benchmark crop). Quality holds, and the Gaussian budget
-grows sublinearly with pixel count: Chikusei has 45 times the pixels of
-Pavia University but only 11 times the Gaussians, a density of 30 per
-kilopixel against 125. It compresses to 0.034 bpppb at 40.1 dB,
-comparable to the small benchmarks, and trains on a single 40 GB GPU
-with no tiling in 34 minutes.</p>
+<h2 id="scaling-to-larger-scenes">Scaling to larger scenes</h2>
+<p>The four benchmarks are small crops (0.01 to 0.12 megapixels). The
+same pipeline runs unchanged on three larger scenes, up to the 5.2
+megapixel Chikusei cube. Quality holds, and the number of Gaussians
+grows more slowly than the number of pixels: Chikusei has 45× the pixels
+of Pavia University but needs only 11× the Gaussians (30 against 125 per
+kilopixel). The 1.3 GB Chikusei cube compresses to 2.8 MB in 34 minutes
+on one 40 GB GPU without tiling.</p>
 <div class="table-responsive">
-<table class="table table-striped">
+<table class="table table-striped atlas-table">
 <thead>
 <tr>
 <th>
 Scene
 </th>
-<th>
-H x W x C
+<th class="text-right">
+Raw (MB)
 </th>
 <th class="text-right">
-Gaussians
-</th>
-<th class="text-right">
-N/kpx
+Compressed (MB)
 </th>
 <th class="text-right">
 PSNR
@@ -336,35 +510,59 @@ PSNR
 <th class="text-right">
 bpppb
 </th>
+<th class="text-right">
+Gaussians
+</th>
+<th class="text-right">
+per kilopixel
+</th>
+<th class="text-right">
+h × w × bands
+</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>
-Pavia University (ref.)
-</td>
-<td>
-340 x 340 x 103
+PaviaU (ref.)
 </td>
 <td class="text-right">
-14,469
+23.8
+</td>
+<td class="text-right">
+0.23
+</td>
+<td class="text-right">
+40.68
+</td>
+<td class="text-right">
+0.151
+</td>
+<td class="text-right">
+14,481
 </td>
 <td class="text-right">
 125
 </td>
 <td class="text-right">
-41.01
-</td>
-<td class="text-right">
-0.151
+340 × 340 × 103
 </td>
 </tr>
 <tr>
 <td>
 Pavia Centre
 </td>
-<td>
-1096 x 715 x 102
+<td class="text-right">
+159.9
+</td>
+<td class="text-right">
+1.10
+</td>
+<td class="text-right">
+38.99
+</td>
+<td class="text-right">
+0.110
 </td>
 <td class="text-right">
 71,506
@@ -373,18 +571,24 @@ Pavia Centre
 91
 </td>
 <td class="text-right">
-38.99
-</td>
-<td class="text-right">
-0.110
+1096 × 715 × 102
 </td>
 </tr>
 <tr>
 <td>
-WHU-Hi-HongHu
+HongHu
 </td>
-<td>
-940 x 475 x 270
+<td class="text-right">
+241.1
+</td>
+<td class="text-right">
+0.88
+</td>
+<td class="text-right">
+35.32
+</td>
+<td class="text-right">
+0.058
 </td>
 <td class="text-right">
 55,934
@@ -393,54 +597,154 @@ WHU-Hi-HongHu
 125
 </td>
 <td class="text-right">
-35.32
-</td>
-<td class="text-right">
-0.058
+940 × 475 × 270
 </td>
 </tr>
 <tr>
 <td>
 Chikusei
 </td>
-<td>
-2372 x 2196 x 128
+<td class="text-right">
+1,333.5
 </td>
 <td class="text-right">
-157,579
+2.80
+</td>
+<td class="text-right">
+40.06
+</td>
+<td class="text-right">
+0.034
+</td>
+<td class="text-right">
+157,749
 </td>
 <td class="text-right">
 30
 </td>
 <td class="text-right">
-40.09
-</td>
-<td class="text-right">
-0.034
+2372 × 2196 × 128
 </td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Single run per scene at one operating point, using the final
-benchmark configuration (NMF rank 16 for Chikusei, rank 12 otherwise).
-No published results exist at these rates, so Pavia University is
-repeated as a reference point.</p>
-<h1 id="what-fails-to-transfer">What fails to transfer</h1>
-<p>Content-aware filters allow late-added Gaussians to become narrower
-than the fixed low-pass bound, and they overfit the smooth abundance
-maps. Position quantization at 12 bits costs over 5 dB because position
-noise propagates through every reconstructed band, unlike RGB where it
-affects 3 channels independently. Progressive quantization destabilizes
-the learned LSQ+ scale and offset parameters. Spatial delta coding
-splits the entropy coder into one stream per abundance channel, and the
-per-stream overhead exceeds the entropy saved.</p>
-<h1 id="code">Code</h1>
-<p>Code is available at <a
-href="https://github.com/vclab/atlas-hsi">https://github.com/vclab/atlas-hsi</a>.</p>
+<p class="atlas-note">
+Single run per scene at one operating point. NMF rank 16 for Chikusei,
+rank 12 for the other scenes. PaviaU is repeated as a reference point.
+HongHu = WHU-Hi-HongHu.
+</p>
+<h2 id="classification-on-the-compressed-data">Classification on the
+compressed data</h2>
+<p>Rate-distortion numbers do not guarantee that the data is still
+useful for analysis, so we classify each scene before and after
+compression. Reconstructions at 106–280× compression match or beat the
+accuracy of the original cube. Classification of the abundance maps from
+the bitstream, with no cube reconstruction, also matches or beats
+it.</p>
+<div class="table-responsive">
+<table class="table table-striped atlas-table">
+<thead>
+<tr>
+<th>
+Scene
+</th>
+<th class="text-right">
+Original
+</th>
+<th class="text-right">
+ATLAS
+</th>
+<th class="text-right">
+Abund. maps
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+PaviaU (106×)
+</td>
+<td class="text-right">
+84.1
+</td>
+<td class="text-right">
+86.2
+</td>
+<td class="text-right">
+87.7
+</td>
+</tr>
+<tr>
+<td>
+Pavia Centre (149×)
+</td>
+<td class="text-right">
+96.5
+</td>
+<td class="text-right">
+97.3
+</td>
+<td class="text-right">
+97.3
+</td>
+</tr>
+<tr>
+<td>
+HongHu (280×)
+</td>
+<td class="text-right">
+72.6
+</td>
+<td class="text-right">
+73.0
+</td>
+<td class="text-right">
+74.9*
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="atlas-note">
+Overall accuracy in % of a per-pixel SVM with spatially blocked train
+and test splits, mean of 10 samples. (106×) = the file is 106 times
+smaller than the cube. Abund. maps = classification of the abundance
+maps, with no cube reconstruction. *HongHu abundance maps: rank 16,
+233×.
+</p>
+<h1 id="code-and-demo">Code and demo</h1>
+<p>The code is at
+<a href="https://github.com/vclab/atlas-hsi">github.com/vclab/atlas-hsi</a>,
+and the package is on PyPI:</p>
+<pre><code>pip install atlas-hsi</code></pre>
+<p>The README gives the PyTorch and CUDA requirements. The
+<a href="https://demo.jrempel.ca/?src=vclab">live demo</a> runs in the
+browser.</p>
+<h1 id="citation">Citation</h1>
+<pre class="atlas-pre">@inproceedings{rempel2026atlas,
+  title     = {ATLAS: Hyperspectral Image Compression via Adaptive Transfer of Low-rank Abundance Splatting},
+  author    = {Rempel, Jacob and Qureshi, Faisal Z.},
+  booktitle = {NeurIPS 2026 Workshop on Advances in Representation Learning for Earth Observation (REO-2)},
+  year      = {2026}
+}</pre>
 <h1 id="publication">Publication</h1>
-<p>For technical details please look at the following publication(s)</p>
-<script src="https://bibbase.org/show?bib=http://vclab.science.uoit.ca/student-theses/student-theses.bib&jsonp=1&filter=keywords:hsi-compression&group0=type"></script>
+<p>For technical details please look at the following publication.</p>
+<!-- Static entry for now (2026-12-06). The lab's BibBase list line is in the package README.
+     Put it back here after the ATLAS entry is in the lab's bib file. -->
+<p class="atlas-pub">
+<b>ATLAS: Hyperspectral Image Compression via Adaptive Transfer of
+Low-rank Abundance Splatting.</b> Jacob Rempel and Faisal Z. Qureshi.
+NeurIPS 2026 Workshop on Advances in Representation Learning for Earth
+Observation (REO-2), Paris, December 2026. <br>
+<a href="https://reo-workshop.org/2026-NeurIPS-REO2-workshop/papers/10_ATLAS_Rempel.pdf" target="_blank" rel="noopener">Paper
+(PDF)</a> ·
+<a href="https://reo-workshop.org/2026/#papers" target="_blank" rel="noopener">REO-2
+accepted papers</a>
+</p>
+<h1 id="acknowledgments">Acknowledgments</h1>
+<p>Enabled in part by the Digital Research Alliance of Canada (Narval)
+and supported in part by NSERC DDG-2026-00031.</p>
 
 
       <footer style="margin-top: 50px;">
@@ -448,13 +752,15 @@ href="https://github.com/vclab/atlas-hsi">https://github.com/vclab/atlas-hsi</a>
     <div class="row">
       <hr>
       <div class="col-md-6 col-sm-12">
-        <img src="/imgs/vclab-ontariotech-64.png" width="70%" max-width: 200px; height: auto; display: block; margin: 0 auto;">
+        <img src="https://www.vclab.ca/imgs/vclab-ontariotech-64.png" alt="VCLab, Ontario Tech University" style="width: 70%; max-width: 200px; height: auto; display: block; margin: 0 auto;">
       </div>
       <div class="col-md-6 col-sm-12">
         &copy; Faisal Qureshi<br>
         Last updated <br>
         Site generated using &copy; Webify (Ver. 4.1)
       </div>
+    </div>
+  </div>
 </footer>
       
     </div>
